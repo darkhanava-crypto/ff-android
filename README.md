@@ -1,11 +1,12 @@
-# FaceFusion Mobile
+# ff-android
 
 Offline face swapping on Android. Pick a source face and a target photo or video, and the
 swap runs entirely on your phone. It uses the Qualcomm Hexagon NPU where there is one, and
 the GPU and CPU where there is not. No server, no account, nothing uploaded.
 
-This is a mobile port of [FaceFusion](https://github.com/facefusion/facefusion) by Henry
-Ruhs. The pipeline, the models, and the option names, defaults and ranges are FaceFusion's.
+ff-android is an independent Android port of [FaceFusion](https://github.com/facefusion/facefusion)'s
+pipeline by Henry Ruhs. The models, and the option names, defaults and ranges, come from FaceFusion.
+It is not affiliated with or endorsed by the FaceFusion project. It was formerly named FaceFusion Mobile.
 
 **Source face**
 
@@ -151,7 +152,7 @@ nothing extra is downloaded to talk to your chip.
 ## Install the APK
 
 1. Download the APK (about 66 MB) from
-   [Releases](https://github.com/AbrahamPaulJ/facefusion-mobile/releases).
+   [Releases](https://github.com/AbrahamPaulJ/ff-android/releases).
 2. Install it and open the app.
 3. Tap **Download models**. The app fetches the roughly 420 MB set for your chip from
    [Hugging Face](https://huggingface.co/AbrahamPJ/facefusion-mobile-models).
@@ -235,11 +236,12 @@ The models are converted from FaceFusion's and are not uniformly permissive.
 KwaiVGI. See the
 [model repository](https://huggingface.co/AbrahamPJ/facefusion-mobile-models) for details.
 
-The app icon is FaceFusion's, used with permission.
+The app's name and icon are changing to ff-android's own in the next release; earlier releases
+used FaceFusion's icon with permission.
 
 ## Authors
 
-Written and maintained by **[@AbrahamPaulJ](https://github.com/AbrahamPaulJ)** — the NPU
+Written and maintained by **[@AbrahamPaulJ](https://github.com/AbrahamPaulJ)**: the NPU
 port and the model conversions, the hand-written geometry, the pipeline, the app, the batch
 runner, the lip syncer, the Live tab, the live player and the remote API.
 
@@ -259,11 +261,11 @@ Outside contributions, with thanks:
   theme setting, the Russian and Chinese translations, batch thumbnails, the collapsible
   log, and a preview performance fix ([#3]).
 
-[#1]: https://github.com/AbrahamPaulJ/facefusion-mobile/pull/1
-[#2]: https://github.com/AbrahamPaulJ/facefusion-mobile/pull/2
-[#3]: https://github.com/AbrahamPaulJ/facefusion-mobile/pull/3
-[#4]: https://github.com/AbrahamPaulJ/facefusion-mobile/pull/4
-[#6]: https://github.com/AbrahamPaulJ/facefusion-mobile/pull/6
+[#1]: https://github.com/AbrahamPaulJ/ff-android/pull/1
+[#2]: https://github.com/AbrahamPaulJ/ff-android/pull/2
+[#3]: https://github.com/AbrahamPaulJ/ff-android/pull/3
+[#4]: https://github.com/AbrahamPaulJ/ff-android/pull/4
+[#6]: https://github.com/AbrahamPaulJ/ff-android/pull/6
 
 ## Support
 

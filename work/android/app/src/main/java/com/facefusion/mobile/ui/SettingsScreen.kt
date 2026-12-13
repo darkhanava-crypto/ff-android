@@ -764,7 +764,7 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 OutlinedButton(
-                    { uris.openUri("https://github.com/AbrahamPaulJ/facefusion-mobile") },
+                    { uris.openUri("https://github.com/AbrahamPaulJ/ff-android") },
                     Modifier.fillMaxWidth(),
                 ) { Text(stringResource(R.string.set_link_project)) }
                 OutlinedButton(

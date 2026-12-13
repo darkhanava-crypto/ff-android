@@ -40,7 +40,7 @@ val variantTag = if (hasContentGate) "" else "-dev"
 // corrupt, each other's downloaded context binaries.  The price is that dev downloads its
 // own ~300 MB tier.
 val idSuffix = if (hasContentGate) "" else ".dev"
-val appLabel = if (hasContentGate) "FaceFusion" else "FaceFusion Dev"
+val appLabel = if (hasContentGate) "ff-android" else "ff-android Dev"
 
 // The ncnn backend (roadmap 6), on when its staged build is present.
 //
@@ -487,9 +487,9 @@ android {
         // 114 = 0.9.40 as released: the same content as 112, numbered above 113 so it
         // installs over the one phone that had it.
         // 115 = models can download from hf-mirror.com (issue #18).
-        versionCode = 115
-        versionName = "0.9.41$variantTag"    // "-dev" == NO content gate
-        setProperty("archivesBaseName", "facefusion-mobile-$versionName")
+        versionCode = 116
+        versionName = "0.9.42$variantTag"    // "-dev" == NO content gate
+        setProperty("archivesBaseName", "ff-android-$versionName")
         manifestPlaceholders["appLabel"] = appLabel
         ndk { abiFilters += "arm64-v8a" }
         if (prebuiltNativeDir == null) externalNativeBuild {

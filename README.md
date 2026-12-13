@@ -30,7 +30,7 @@ It is not affiliated with or endorsed by the FaceFusion project. It was formerly
 - Shows the target frame and the swapped frame side by side before you commit to a run.
 - **Play with live swap**: press it instead of Swap and watch the clip run through the
   pipeline as it plays, with its own sound, at whatever rate the phone manages. Nothing is
-  written to disk — it is there to show you what a run would produce before you wait for
+  written to disk. It is there to show you what a run would produce before you wait for
   one. Seek and pause as you would in any player.
 - Load **several source faces** and switch between them from a row under the source pane.
   The row is the same on both screens, so a face picked on one is there on the other.
@@ -45,7 +45,7 @@ It is not affiliated with or endorsed by the FaceFusion project. It was formerly
   recording and saving. Fast mode forces the settings a camera can keep up with; turning it
   off is experimental and asks first.
 - **Three face swap models**: `hyperswap` **1a**, **1b** and **1c**, picked from the gear
-  beside the `face_swapper` chip. All three run at 256 and cost the same on an NPU — they
+  beside the `face_swapper` chip. All three run at 256 and cost the same on an NPU: they
   differ in how they were trained, so the same face can come out differently. 1b and 1c are
   separate downloads; the picker only offers what you have. There is no ranking here:
   FaceFusion publishes none, and the only honest test is your own footage.
@@ -60,7 +60,7 @@ It is not affiliated with or endorsed by the FaceFusion project. It was formerly
   pick people from the row found in the frame you are looking at. Anyone you do not pick
   follows whichever source is selected.
 - **Keep face**: pick it instead of a source and that person is left exactly as they were
-  filmed — untouched by the swapper and by the enhancer. It is how you swap everyone in a
+  filmed, untouched by the swapper and by the enhancer. It is how you swap everyone in a
   shot except somebody.
 - **Batch**: queue several clips and swap them all in one run, with one source face. Each
   finished clip gets a thumbnail you can tap, and can be saved to your gallery as it lands.
@@ -72,11 +72,11 @@ It is not affiliated with or endorsed by the FaceFusion project. It was formerly
 - The Live preview is mirrored on the front camera, as a selfie camera is, and not on the
   back one. A switch overrides that per lens; when the switch is on, recordings use the same
   selfie-style horizontal flip.
-- Takes its inputs from the camera and microphone as well as your files — shoot a source
+- Takes its inputs from the camera and microphone as well as your files: shoot a source
   face, film a target, or record the voice that drives the lip syncer.
 - Saves to your gallery, or hands a still straight out of the preview.
-- Lip sync, optionally: redraws the mouth to match a voice you pick — a dub, a different
-  take, any audio or video file — at about 1-2 ms per frame on the NPU. Play the voice back
+- Lip sync, optionally: redraws the mouth to match a voice you pick (a dub, a different
+  take, any audio or video file) at about 1-2 ms per frame on the NPU. Play the voice back
   and trim it first, so only the part you want drives the mouth. It follows the same
   selection the swapper uses (a person on **Keep face** keeps their mouth too), unless lips
   faces were picked, which then select alone: each picked identity dubs only its
@@ -117,7 +117,7 @@ refreshed once when another person enters the shot rather than rebuilt every fra
 you assigned keeps their source while the row changes around them.
 
 The lip syncer needs a target video and a separate audio or video file to drive the mouth
-from — a photo, a silent clip, or a target with no voice picked has nothing to sync to. It
+from: a photo, a silent clip, or a target with no voice picked has nothing to sync to. It
 takes a 200 ms window of that audio and redraws the mouth to match it. The model itself is
 1-2 ms per frame; decoding the audio and turning it into a spectrogram costs roughly 28 ms
 per second of audio, once per clip. It runs on the speech as recorded, with no attempt to
@@ -175,7 +175,7 @@ Measured on a Snapdragon 8 Elite, same clip through the same app.
 
 The NPU figure is measured on the current release. The GPU one was measured before the CPU
 geometry was rewritten, and that work is shared by both paths, so expect it to be lower than
-this table says — it has not been re-measured since.
+this table says. It has not been re-measured since.
 
 The GPU and CPU path produces the same swap rather than an approximation of it. Two stages
 stay on the CPU whatever the phone has, because on the GPU they come out measurably wrong:
@@ -247,17 +247,17 @@ runner, the lip syncer, the Live tab, the live player and the remote API.
 
 Outside contributions, with thanks:
 
-- **[@doctormajid7-ux](https://github.com/doctormajid7-ux)** — microphone audio in Live
+- **[@doctormajid7-ux](https://github.com/doctormajid7-ux)**: microphone audio in Live
   recordings and the first version of **Assign per person** on Live ([#1]), then the ideas
   behind several source faces on the Swap screen, per-person assignment there, the option to
   leave a person's own face alone, and a Live mirror independent of the lens ([#2], [#4]).
-  Then ([#6]) the photo-based person picker on both screens — real pre-swap faces, captured
+  Then ([#6]) the photo-based person picker on both screens (real pre-swap faces, captured
   once, so the detector's per-frame ordering can no longer change which person `Person 1`
-  means — assign per person on stills, and recordings that follow the mirror switch.
+  means), assign per person on stills, and recordings that follow the mirror switch.
   **`hyperswap_1b` and `1c` are his too**: he did the conversion work, wired both through
   ncnn, QNN, the ONNX export and the app, and published the source graphs, which is what
   the builds shipped here were made from.
-- **[@aaazhouaa](https://github.com/aaazhouaa)** — the monochrome light/dark theme and the
+- **[@aaazhouaa](https://github.com/aaazhouaa)**: the monochrome light/dark theme and the
   theme setting, the Russian and Chinese translations, batch thumbnails, the collapsible
   log, and a preview performance fix ([#3]).
 

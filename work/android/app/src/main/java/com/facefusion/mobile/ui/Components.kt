@@ -57,17 +57,17 @@ import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 
 /**
- * FaceFusion's mark, on a light plate.
+ * The ff-android lettermark, on its plate.
  *
- * The plate is not decoration. The artwork is a BLACK ring with the face carved out of it,
- * so on a near-black background the ring disappears and all that is left is a face floating
- * in space. Insetting it inside a white circle reproduces exactly what the launcher icon
- * does, and for the same reason.
+ * `ff_mark` is the launcher icon's glyphs alone, near-black on transparent (generated with
+ * the icon by `work/android/make_icon.py`). The plate is drawn here in the icon's own grey,
+ * so the header shows exactly what the launcher shows, and the black glyphs stay readable
+ * on the dark theme's near-black background.
  */
 @Composable
 fun AppMark(size: Dp = 30.dp, modifier: Modifier = Modifier) {
     Box(
-        modifier.size(size).clip(CircleShape).background(Color.White),
+        modifier.size(size).clip(CircleShape).background(Color(0xFFEEEEEE)),
         contentAlignment = Alignment.Center,
     ) {
         // ⚠ drawable/ff_mark, NOT mipmap/ic_launcher. On API 26+ the launcher name resolves
@@ -84,16 +84,16 @@ fun AppMark(size: Dp = 30.dp, modifier: Modifier = Modifier) {
 /**
  * The wordmark.
  *
- * Two weights on one word rather than a display font, because no font may be bundled here
- * (see [Theme.kt]). The weight break at FACE|FUSION is what carries the identity; without
- * it this is just a heading in caps.
+ * Two weights on one name rather than a display font, because no font may be bundled here
+ * (see [Theme.kt]). The bold `ff` repeats the launcher icon's lettermark; the light
+ * `-android` is the rest of the name.
  */
 @Composable
 fun Wordmark(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onBackground) {
     Text(
         buildAnnotatedString {
-            withStyle(SpanStyle(fontWeight = FontWeight.Light)) { append("FACE") }
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("FUSION") }
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("ff") }
+            withStyle(SpanStyle(fontWeight = FontWeight.Light)) { append("-android") }
         },
         style = WordmarkStyle,
         color = color,

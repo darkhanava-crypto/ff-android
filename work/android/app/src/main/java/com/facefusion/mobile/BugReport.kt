@@ -189,7 +189,7 @@ object BugReport {
             pi.versionName + " (" + code + ")"
         }.getOrNull() ?: "?"
         val sb = StringBuilder()
-        sb.append("FaceFusion Mobile bug report\n")
+        sb.append("ff-android bug report\n")
         sb.append("generated : ").append(stamp()).append('\n')
         sb.append("app       : ").append(v).append('\n')
         sb.append("device    : ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
@@ -251,7 +251,7 @@ object BugReport {
         }
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "FaceFusion Mobile bug report")
+            putExtra(Intent.EXTRA_SUBJECT, "ff-android bug report")
             // EXTRA_TEXT rather than a file attachment: no FileProvider to configure, and
             // every target -- mail, chat, notes -- accepts plain text.
             putExtra(Intent.EXTRA_TEXT, body)

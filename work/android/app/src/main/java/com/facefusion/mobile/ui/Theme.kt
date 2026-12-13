@@ -153,13 +153,13 @@ private val FfTypography = Typography(
     ),
 )
 
-/** The base of the FACEFUSION wordmark; the two weights are applied per-span at the call site. */
+/** The base of the ff-android wordmark; the two weights are applied per-span at the call site. */
 val WordmarkStyle = TextStyle(
     fontFamily = FontFamily.SansSerif,
     fontSize = 26.sp,
-    // Wide tracking is what makes an all-caps wordmark read as a mark rather than as a
-    // shouted sentence.
-    letterSpacing = 4.sp,
+    // Light tracking: the name is lower case, and the wide 4 sp the old all-caps wordmark
+    // used pulls lower-case letters apart into separate marks.
+    letterSpacing = 1.sp,
 )
 
 /**

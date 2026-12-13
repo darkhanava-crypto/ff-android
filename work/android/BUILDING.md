@@ -24,7 +24,7 @@ match this fork except for comments, and `NativePipe.kt` matches exactly.
 The microphone changes are compiled from this checkout's Kotlin sources.
 
 The debug app has application ID `com.facefusion.mobile.debug`, label
-`FaceFusion Debug` and version suffix `-mic-debug`, so it installs alongside the
+`ff-android Debug` and version suffix `-mic-debug`, so it installs alongside the
 release app with separate app data/model downloads. It uses the local Android
 debug signing key. APKs are generated in `app/build/outputs/apk/debug/`.
 

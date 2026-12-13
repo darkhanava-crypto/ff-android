@@ -114,7 +114,7 @@ function Push-Verified([string]$local, [string]$remote) {
 }
 
 $dl = "/sdcard/Download"
-& $adb -s $serial shell "rm -f $dl/facefusion-mobile-*.apk" 2>&1 | Out-Null
+& $adb -s $serial shell "rm -f $dl/facefusion-mobile-*.apk $dl/ff-android-*.apk" 2>&1 | Out-Null
 $onPhone = "$dl/$($apk.Name)"
 $ok = $false
 foreach ($r in (Push-Verified $apk.FullName $onPhone)) { if ($r -is [bool]) { $ok = $r } else { Write-Output $r } }

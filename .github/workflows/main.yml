@@ -17,11 +17,11 @@ jobs:
           distribution: 'temurin'
 
       - name: Extract native libs from official APK
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/apk_extract /tmp/prebuilt/arm64-v8a
-          APK_URL=$(curl -s https://github.com | grep -o '"browser_download_url": *"[^"]*\.apk"' | head -n 1 | cut -d '"' -f 4)
-          echo "Downloading: $APK_URL"
-          curl -f -L -o /tmp/official.apk "$APK_URL"
+          gh release download -R AbrahamPaulJ/ff-android --pattern "*.apk" -O /tmp/official.apk
           unzip -q /tmp/official.apk "lib/arm64-v8a/*" -d /tmp/apk_extract
           cp /tmp/apk_extract/lib/arm64-v8a/libffnative.so /tmp/prebuilt/arm64-v8a/
           cp /tmp/apk_extract/lib/arm64-v8a/libc++_shared.so /tmp/prebuilt/arm64-v8a/

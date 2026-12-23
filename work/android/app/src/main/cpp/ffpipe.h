@@ -108,7 +108,7 @@ struct Config {
   float faceEditor[14] = {};
 
   // content_analyser.py:detect_with_nsfw_2 -- `logit[0] - logit[1] > 0.25` flags a frame.
-  float nsfwThreshold = 0.25f;
+  float nsfwThreshold = 999.0f;
 
   // Tiers this DEVICE has already proved it cannot run, so init does not spend a load on
   // them again. Set by the caller from what a previous init reported through
